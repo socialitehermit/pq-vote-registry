@@ -11,9 +11,9 @@ Everything fits inside normal mainnet limits (1,232 B transactions, 1.4M CU) wit
 
 | | |
 |---|---|
-| Program | `EVyjgLd6vmB3TrBu5dgR99UdZs7n4HY5Pet2Mc7BFxyq` |
-| `current` snapshot PDA `["pq_epoch", "current"]` | `DDagTMqeQX1f5M1tQrYVBBHpkEJoE9oMRQcvumqCjXJT` |
-| `previous` snapshot PDA `["pq_epoch", "previous"]` | `DvFqdotuKvZCRDW6Vd63qR5ymNjMHEHJhtHX3Z8PpYjj` |
+| Program (devnet) | `Ay4UUwLaScy5HgToKFy2z76dCqAvoPAdnggYWDMyvdgy` |
+| `current` snapshot PDA `["pq_epoch", "current"]` | `ADYo8JrKthwMvdWvXu5dD3BatbYUDXxrCuQ9Z2XCxCiQ` |
+| `previous` snapshot PDA `["pq_epoch", "previous"]` | `991tgEna1z9KZqW5VgscfQXUyriGQBorjxQAPqaSEw6j` |
 | `epoch-stakes` `current` | `9rWmn3hLqDRk1o336UPsqCi7hsBys2mAdRcDtMPWDQVa` |
 | `epoch-stakes` `previous` | `526DWBGBhZJDnsXDNJGHsroXbtQ9TN82WCNLZN4efk7Y` |
 
@@ -94,7 +94,7 @@ offset  size  field
 ## Layout
 
 ```text
-program/       on-chain program (Pinocchio, 320.0 KB SBPF v0) + Mollusk & E2E tests;
+program/       on-chain program (Pinocchio, 315.5 KB SBPF v3) + Mollusk & E2E tests;
                build.rs writes idl/codama.json
 idl/           codama.json (Codama IDL generated from program annotations)
 verifier-sdk/  Rust SDK, pq-vote-cli, and 690-validator mainnet finality tests
@@ -104,7 +104,7 @@ verifier-sdk/  Rust SDK, pq-vote-cli, and 690-validator mainnet finality tests
 
 ```sh
 cd program
-cargo-build-sbf                 # builds target/deploy/pq_vote_registry_program.so + idl/codama.json
+cargo-build-sbf --arch v3       # builds target/deploy/pq_vote_registry_program.so + idl/codama.json
 cargo test -- --nocapture
 
 cd ../verifier-sdk
@@ -146,6 +146,15 @@ let highest = tracker.record_verified(&verified)?;
 - **Per-epoch sync:** 26 (`epoch-stakes`) + 29 (`SyncEpochBatch` @ 24/tx) = 55 txs (~0.000275 SOL base fees).
 - **One-time snapshot accounts:** 22,128 B each, ~0.155 SOL each (0.310 SOL both, 3 `GrowSnapshot` calls total).
 - **Per-validator registration:** `VoteKeyRecord` (4,008 B, 0.0288 SOL) + `KeyClaim` (40 B, 0.0012 SOL) = 0.0300 SOL; `PrepareScratch` (20,616 B, 0.1444 SOL) is temporary and refunded on close.
+
+### Devnet deployment
+
+Live on devnet at `Ay4UUwLaScy5HgToKFy2z76dCqAvoPAdnggYWDMyvdgy`, verified against `blueshift-gg/epoch-stakes-program`'s live devnet `CURRENT` (epoch 1244, 23 validators) and `PREVIOUS` (epoch 1243, 23 validators) accounts:
+
+- `PrepareKey` (314 B wire, 1,082,136 CU): [`4fMHfA...nXyvZK`](https://explorer.solana.com/tx/4fMHfA9r3vs7QoPsCJ2qR7zUsSzTiSEe4KLgApNzpJhLpFGk9pvKxkZaFnjZ1bAY9WC9qDvp4pvgkes3g5nXyvZK?cluster=devnet)
+- `RegisterKey` (414 B wire, 381,280 CU): [`5RoLtJ...ArbA2Xv`](https://explorer.solana.com/tx/5RoLtJw5uPvp2BML131LF6CtERtiQCxSBhhnhP5a87jtYpiJbgCScGAeV3R2AEzV1bQMCxjuwnCcSjRRYArbA2Xv?cluster=devnet)
+- `SyncEpochBatch` current epoch 1244 (1,068 B wire, 75,811 CU, 23/23): [`3bYLYZ...efnqsHN`](https://explorer.solana.com/tx/3bYLYZyKMfq5mkPcGCaggo9nT8rF7UozWa4qCUEW6kxGReZCnYJCMuGT1kbXRTunFjMGNWwjq6Ggd8Y6qefnqsHN?cluster=devnet)
+- `SyncEpochBatch` previous epoch 1243 backfill (1,068 B wire, 75,769 CU, 23/23): [`3U2Tf2...SXmqeA6`](https://explorer.solana.com/tx/3U2Tf2XoAq5MjGy1GRn8ubBY25sTW6otnm8gVAohouPABkQzrRVnpcRz19PuDRsvfcZNe295zbFLf4jP4SXmqeA6?cluster=devnet)
 
 ## Scope notes
 

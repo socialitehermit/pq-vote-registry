@@ -32,7 +32,7 @@ mod entrypoint {
     nostd_panic_handler!();
 }
 
-solana_address::declare_id!("EVyjgLd6vmB3TrBu5dgR99UdZs7n4HY5Pet2Mc7BFxyq");
+solana_address::declare_id!("Ay4UUwLaScy5HgToKFy2z76dCqAvoPAdnggYWDMyvdgy");
 
 pub fn process_instruction(
     _program_id: &Address,

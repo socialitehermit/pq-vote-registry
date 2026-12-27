@@ -18,11 +18,11 @@ use solana_pubkey::Pubkey;
 // ---------------------------------------------------------------------------
 
 pub const PROGRAM_ID: Pubkey =
-    Pubkey::from_str_const("EVyjgLd6vmB3TrBu5dgR99UdZs7n4HY5Pet2Mc7BFxyq");
+    Pubkey::from_str_const("Ay4UUwLaScy5HgToKFy2z76dCqAvoPAdnggYWDMyvdgy");
 pub const CURRENT_SNAP: Pubkey =
-    Pubkey::from_str_const("DDagTMqeQX1f5M1tQrYVBBHpkEJoE9oMRQcvumqCjXJT");
+    Pubkey::from_str_const("ADYo8JrKthwMvdWvXu5dD3BatbYUDXxrCuQ9Z2XCxCiQ");
 pub const PREVIOUS_SNAP: Pubkey =
-    Pubkey::from_str_const("DvFqdotuKvZCRDW6Vd63qR5ymNjMHEHJhtHX3Z8PpYjj");
+    Pubkey::from_str_const("991tgEna1z9KZqW5VgscfQXUyriGQBorjxQAPqaSEw6j");
 
 pub const VOTE_PROGRAM_ID: Pubkey =
     Pubkey::from_str_const("Vote111111111111111111111111111111111111111");
@@ -134,6 +134,6 @@ mod tests {
         assert_eq!(snap_cur, CURRENT_SNAP);
         assert_eq!(snap_cur_bump, 255);
         assert_eq!(snap_prev, PREVIOUS_SNAP);
-        assert_eq!(snap_prev_bump, 253);
+        assert_eq!(snap_prev_bump, 255);
     }
 }

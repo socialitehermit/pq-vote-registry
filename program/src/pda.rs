@@ -31,15 +31,15 @@ pub const SEED_PREVIOUS: &[u8] = b"previous";
 
 // Canonical bumps for the two EpochSnapshot PDAs.
 pub const CURRENT_SNAP_BUMP: u8 = 255;
-pub const PREVIOUS_SNAP_BUMP: u8 = 253;
+pub const PREVIOUS_SNAP_BUMP: u8 = 255;
 
 /// `["pq_epoch", "current"]` PDA.
 pub const CURRENT_SNAP: Address =
-    Address::from_str_const("DDagTMqeQX1f5M1tQrYVBBHpkEJoE9oMRQcvumqCjXJT");
+    Address::from_str_const("ADYo8JrKthwMvdWvXu5dD3BatbYUDXxrCuQ9Z2XCxCiQ");
 
 /// `["pq_epoch", "previous"]` PDA.
 pub const PREVIOUS_SNAP: Address =
-    Address::from_str_const("DvFqdotuKvZCRDW6Vd63qR5ymNjMHEHJhtHX3Z8PpYjj");
+    Address::from_str_const("991tgEna1z9KZqW5VgscfQXUyriGQBorjxQAPqaSEw6j");
 
 const _: () = {
     assert!(bytes_eq(
@@ -127,30 +127,8 @@ pub struct KeyClaimPda;
 #[codama(seed(type = public_key, name = "voteAccount"))]
 pub struct PrepareScratchPda;
 
-/// SHA-256 via `sol_sha256` syscall on-chain, `solana_sha256_hasher` on host.
-#[cfg(target_os = "solana")]
+/// SHA-256 via `sol_sha256` syscall on-chain (SBPF v0 & v3) or `sha2` on host.
 #[inline(always)]
-pub fn sha256(bytes: &[u8]) -> [u8; 32] {
-    #[repr(C)]
-    struct SolBytes {
-        addr: *const u8,
-        len: u64,
-    }
-    unsafe extern "C" {
-        fn sol_sha256(vals: *const SolBytes, val_len: u64, hash_result: *mut u8) -> u64;
-    }
-    let slice = SolBytes {
-        addr: bytes.as_ptr(),
-        len: bytes.len() as u64,
-    };
-    let mut out = [0u8; 32];
-    unsafe {
-        sol_sha256(&slice, 1, out.as_mut_ptr());
-    }
-    out
-}
-
-#[cfg(not(target_os = "solana"))]
 pub fn sha256(bytes: &[u8]) -> [u8; 32] {
     solana_sha256_hasher::hash(bytes).to_bytes()
 }

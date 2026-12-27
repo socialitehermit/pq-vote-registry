@@ -25,9 +25,9 @@ use {
 pub struct GrowSnapshot<'a> {
     #[codama(account(signer, writable, default_value = payer, docs = "Pays rent for snapshot space."))]
     payer: &'a mut AccountView,
-    #[codama(account(writable, default_value = public_key("DDagTMqeQX1f5M1tQrYVBBHpkEJoE9oMRQcvumqCjXJT"), docs = "`[\"pq_epoch\", \"current\"]` PDA."))]
+    #[codama(account(writable, default_value = public_key("ADYo8JrKthwMvdWvXu5dD3BatbYUDXxrCuQ9Z2XCxCiQ"), docs = "`[\"pq_epoch\", \"current\"]` PDA."))]
     current_snap: &'a mut AccountView,
-    #[codama(account(writable, default_value = public_key("DvFqdotuKvZCRDW6Vd63qR5ymNjMHEHJhtHX3Z8PpYjj"), docs = "`[\"pq_epoch\", \"previous\"]` PDA."))]
+    #[codama(account(writable, default_value = public_key("991tgEna1z9KZqW5VgscfQXUyriGQBorjxQAPqaSEw6j"), docs = "`[\"pq_epoch\", \"previous\"]` PDA."))]
     previous_snap: &'a mut AccountView,
     #[allow(dead_code)]
     #[codama(account(default_value = program("system")))]

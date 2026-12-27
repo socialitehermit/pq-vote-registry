@@ -5,7 +5,7 @@
   "program": {
     "kind": "programNode",
     "name": "pqVoteRegistryProgram",
-    "publicKey": "EVyjgLd6vmB3TrBu5dgR99UdZs7n4HY5Pet2Mc7BFxyq",
+    "publicKey": "Ay4UUwLaScy5HgToKFy2z76dCqAvoPAdnggYWDMyvdgy",
     "version": "0.1.0",
     "accounts": [
       {
@@ -863,7 +863,7 @@
             ],
             "defaultValue": {
               "kind": "publicKeyValueNode",
-              "publicKey": "DDagTMqeQX1f5M1tQrYVBBHpkEJoE9oMRQcvumqCjXJT"
+              "publicKey": "ADYo8JrKthwMvdWvXu5dD3BatbYUDXxrCuQ9Z2XCxCiQ"
             }
           },
           {
@@ -876,7 +876,7 @@
             ],
             "defaultValue": {
               "kind": "publicKeyValueNode",
-              "publicKey": "DvFqdotuKvZCRDW6Vd63qR5ymNjMHEHJhtHX3Z8PpYjj"
+              "publicKey": "991tgEna1z9KZqW5VgscfQXUyriGQBorjxQAPqaSEw6j"
             }
           },
           {
@@ -950,7 +950,7 @@
             ],
             "defaultValue": {
               "kind": "publicKeyValueNode",
-              "publicKey": "DDagTMqeQX1f5M1tQrYVBBHpkEJoE9oMRQcvumqCjXJT"
+              "publicKey": "ADYo8JrKthwMvdWvXu5dD3BatbYUDXxrCuQ9Z2XCxCiQ"
             }
           },
           {
@@ -963,7 +963,7 @@
             ],
             "defaultValue": {
               "kind": "publicKeyValueNode",
-              "publicKey": "DvFqdotuKvZCRDW6Vd63qR5ymNjMHEHJhtHX3Z8PpYjj"
+              "publicKey": "991tgEna1z9KZqW5VgscfQXUyriGQBorjxQAPqaSEw6j"
             }
           }
         ],
