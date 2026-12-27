@@ -1,0 +1,1288 @@
+{
+  "kind": "rootNode",
+  "standard": "codama",
+  "version": "1.8.0",
+  "program": {
+    "kind": "programNode",
+    "name": "pqVoteRegistryProgram",
+    "publicKey": "EVyjgLd6vmB3TrBu5dgR99UdZs7n4HY5Pet2Mc7BFxyq",
+    "version": "0.1.0",
+    "accounts": [
+      {
+        "kind": "accountNode",
+        "name": "voteKeyRecord",
+        "data": {
+          "kind": "structTypeNode",
+          "fields": [
+            {
+              "kind": "structFieldTypeNode",
+              "name": "discriminant",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u32",
+                "endian": "le"
+              },
+              "defaultValue": {
+                "kind": "numberValueNode",
+                "number": 826691920
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "flags",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u32",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "activeSinceEpoch",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u64",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "previousSinceEpoch",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u64",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "previousUntilEpoch",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u64",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "pendingActivateEpoch",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u64",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "voteAccount",
+              "type": {
+                "kind": "publicKeyTypeNode"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "activeKey",
+              "docs": [
+                "Currently active ML-DSA-44 public key."
+              ],
+              "type": {
+                "kind": "fixedSizeTypeNode",
+                "size": 1312,
+                "type": {
+                  "kind": "bytesTypeNode"
+                }
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "previousKey",
+              "docs": [
+                "Previous ML-DSA-44 public key retained for epoch E-1."
+              ],
+              "type": {
+                "kind": "fixedSizeTypeNode",
+                "size": 1312,
+                "type": {
+                  "kind": "bytesTypeNode"
+                }
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "pendingKey",
+              "docs": [
+                "Pending ML-DSA-44 public key awaiting activation at `pending_activate_epoch`."
+              ],
+              "type": {
+                "kind": "fixedSizeTypeNode",
+                "size": 1312,
+                "type": {
+                  "kind": "bytesTypeNode"
+                }
+              }
+            }
+          ]
+        },
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminant",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "accountNode",
+        "name": "keyClaim",
+        "data": {
+          "kind": "structTypeNode",
+          "fields": [
+            {
+              "kind": "structFieldTypeNode",
+              "name": "discriminant",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u32",
+                "endian": "le"
+              },
+              "defaultValue": {
+                "kind": "numberValueNode",
+                "number": 1129009488
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "reserved",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u32",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "voteAccount",
+              "type": {
+                "kind": "publicKeyTypeNode"
+              }
+            }
+          ]
+        },
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminant",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "accountNode",
+        "name": "prepareScratch",
+        "data": {
+          "kind": "structTypeNode",
+          "fields": [
+            {
+              "kind": "structFieldTypeNode",
+              "name": "discriminant",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u32",
+                "endian": "le"
+              },
+              "defaultValue": {
+                "kind": "numberValueNode",
+                "number": 1380995408
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "flags",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u32",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "voteAccount",
+              "type": {
+                "kind": "publicKeyTypeNode"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "pkSha256",
+              "type": {
+                "kind": "fixedSizeTypeNode",
+                "size": 32,
+                "type": {
+                  "kind": "bytesTypeNode"
+                }
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "preparedKey",
+              "docs": [
+                "Prepared ML-DSA-44 verifying key bytes (`PreparedVerifyingKey::<false>`)."
+              ],
+              "type": {
+                "kind": "fixedSizeTypeNode",
+                "size": 20544,
+                "type": {
+                  "kind": "bytesTypeNode"
+                }
+              }
+            }
+          ]
+        },
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminant",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "accountNode",
+        "name": "epochSnapshot",
+        "data": {
+          "kind": "structTypeNode",
+          "fields": [
+            {
+              "kind": "structFieldTypeNode",
+              "name": "discriminant",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u32",
+                "endian": "le"
+              },
+              "defaultValue": {
+                "kind": "numberValueNode",
+                "number": 1397051728
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "count",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u16",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "syncedCount",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u16",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "epoch",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u64",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "totalStake",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u64",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "registeredStake",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u64",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "registeredCount",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u16",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "flags",
+              "type": {
+                "kind": "numberTypeNode",
+                "format": "u16",
+                "endian": "le"
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "reserved",
+              "type": {
+                "kind": "arrayTypeNode",
+                "item": {
+                  "kind": "numberTypeNode",
+                  "format": "u8",
+                  "endian": "le"
+                },
+                "count": {
+                  "kind": "fixedCountNode",
+                  "value": 12
+                }
+              }
+            },
+            {
+              "kind": "structFieldTypeNode",
+              "name": "keyHashes",
+              "docs": [
+                "SHA-256 of each validator's active ML-DSA-44 key for `epoch`, or zero if unregistered."
+              ],
+              "type": {
+                "kind": "arrayTypeNode",
+                "item": {
+                  "kind": "fixedSizeTypeNode",
+                  "size": 32,
+                  "type": {
+                    "kind": "bytesTypeNode"
+                  }
+                },
+                "count": {
+                  "kind": "prefixedCountNode",
+                  "prefix": {
+                    "kind": "postOffsetTypeNode",
+                    "offset": 0,
+                    "strategy": "preOffset",
+                    "type": {
+                      "kind": "preOffsetTypeNode",
+                      "offset": 4,
+                      "strategy": "absolute",
+                      "type": {
+                        "kind": "numberTypeNode",
+                        "format": "u16",
+                        "endian": "le"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminant",
+            "offset": 0
+          }
+        ]
+      }
+    ],
+    "instructions": [
+      {
+        "kind": "instructionNode",
+        "name": "growScratch",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "payer",
+            "isWritable": true,
+            "isSigner": true,
+            "docs": [
+              "Pays rent for scratch space."
+            ],
+            "defaultValue": {
+              "kind": "payerValueNode"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "voteAccount",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Solana vote account this scratch buffer targets."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "scratch",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_prepare\", payer, vote_account]` PDA."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "systemProgram",
+            "isWritable": false,
+            "isSigner": false,
+            "defaultValue": {
+              "kind": "publicKeyValueNode",
+              "publicKey": "11111111111111111111111111111111"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 0
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "targetLen",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u32",
+              "endian": "le"
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "instructionNode",
+        "name": "prepareKey",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "payer",
+            "isWritable": false,
+            "isSigner": true,
+            "docs": [
+              "Owner of the PrepareScratch PDA."
+            ],
+            "defaultValue": {
+              "kind": "payerValueNode"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "voteAccount",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Solana vote account this key will be registered for."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "scratch",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_prepare\", payer, vote_account]` PDA (20,616 B)."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "buffer",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Any account holding the 1,312 B ML-DSA-44 public key at `offset`."
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 1
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "offset",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u32",
+              "endian": "le"
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "instructionNode",
+        "name": "registerKey",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "payer",
+            "isWritable": true,
+            "isSigner": true,
+            "docs": [
+              "Pays rent and receives reclaimed scratch lamports."
+            ],
+            "defaultValue": {
+              "kind": "payerValueNode"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "voteAccount",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Initialized Solana vote account."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "authorizedWithdrawer",
+            "isWritable": false,
+            "isSigner": true,
+            "docs": [
+              "Vote account's authorized withdrawer."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "record",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[vote_account, \"pq_finalization_vote_pubkey\"]` PDA."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "keyClaim",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_key_claim\", sha256(pk)]` PDA."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "scratch",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_prepare\", payer, vote_account]` PDA (closed on success)."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "buffer",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Any account holding `pk (1312 B) || sig (2420 B)` at `offset`."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "systemProgram",
+            "isWritable": false,
+            "isSigner": false,
+            "defaultValue": {
+              "kind": "publicKeyValueNode",
+              "publicKey": "11111111111111111111111111111111"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 2
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "offset",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u32",
+              "endian": "le"
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "instructionNode",
+        "name": "unregisterKey",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "voteAccount",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Initialized Solana vote account."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "authorizedWithdrawer",
+            "isWritable": false,
+            "isSigner": true,
+            "docs": [
+              "Vote account's authorized withdrawer."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "record",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[vote_account, \"pq_finalization_vote_pubkey\"]` PDA."
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 3
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "instructionNode",
+        "name": "closeRegistration",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "voteAccount",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Initialized Solana vote account."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "authorizedWithdrawer",
+            "isWritable": false,
+            "isSigner": true,
+            "docs": [
+              "Vote account's authorized withdrawer."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "record",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[vote_account, \"pq_finalization_vote_pubkey\"]` PDA."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "recipient",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "Receives reclaimed rent lamports."
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 4
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "instructionNode",
+        "name": "releaseKeyClaim",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "record",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Canonical VoteKeyRecord PDA for `key_claim.vote_account`."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "keyClaim",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "KeyClaim PDA to release."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "recipient",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "Receives reclaimed rent lamports."
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 5
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "instructionNode",
+        "name": "growSnapshot",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "payer",
+            "isWritable": true,
+            "isSigner": true,
+            "docs": [
+              "Pays rent for snapshot space."
+            ],
+            "defaultValue": {
+              "kind": "payerValueNode"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "currentSnap",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_epoch\", \"current\"]` PDA."
+            ],
+            "defaultValue": {
+              "kind": "publicKeyValueNode",
+              "publicKey": "DDagTMqeQX1f5M1tQrYVBBHpkEJoE9oMRQcvumqCjXJT"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "previousSnap",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_epoch\", \"previous\"]` PDA."
+            ],
+            "defaultValue": {
+              "kind": "publicKeyValueNode",
+              "publicKey": "DvFqdotuKvZCRDW6Vd63qR5ymNjMHEHJhtHX3Z8PpYjj"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "systemProgram",
+            "isWritable": false,
+            "isSigner": false,
+            "defaultValue": {
+              "kind": "publicKeyValueNode",
+              "publicKey": "11111111111111111111111111111111"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 6
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "targetLen",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u32",
+              "endian": "le"
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "instructionNode",
+        "name": "syncEpochBatch",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "epochStakes",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "epoch-stakes-program `CURRENT` (or `PREVIOUS` for E-1 backfill) PDA."
+            ],
+            "defaultValue": {
+              "kind": "publicKeyValueNode",
+              "publicKey": "9rWmn3hLqDRk1o336UPsqCi7hsBys2mAdRcDtMPWDQVa"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "currentSnap",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_epoch\", \"current\"]` PDA."
+            ],
+            "defaultValue": {
+              "kind": "publicKeyValueNode",
+              "publicKey": "DDagTMqeQX1f5M1tQrYVBBHpkEJoE9oMRQcvumqCjXJT"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "previousSnap",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_epoch\", \"previous\"]` PDA."
+            ],
+            "defaultValue": {
+              "kind": "publicKeyValueNode",
+              "publicKey": "DvFqdotuKvZCRDW6Vd63qR5ymNjMHEHJhtHX3Z8PpYjj"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 7
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "kind": "instructionNode",
+        "name": "closeScratch",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "payer",
+            "isWritable": true,
+            "isSigner": true,
+            "docs": [
+              "Owner of the PrepareScratch PDA and rent recipient."
+            ],
+            "defaultValue": {
+              "kind": "payerValueNode"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "voteAccount",
+            "isWritable": false,
+            "isSigner": false,
+            "docs": [
+              "Solana vote account the scratch buffer targeted."
+            ]
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "scratch",
+            "isWritable": true,
+            "isSigner": false,
+            "docs": [
+              "`[\"pq_prepare\", payer, vote_account]` PDA to close."
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "discriminator",
+            "defaultValueStrategy": "omitted",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 8
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "discriminator",
+            "offset": 0
+          }
+        ]
+      }
+    ],
+    "pdas": [
+      {
+        "kind": "pdaNode",
+        "name": "currentSnapshot",
+        "seeds": [
+          {
+            "kind": "constantPdaSeedNode",
+            "type": {
+              "kind": "stringTypeNode",
+              "encoding": "utf8"
+            },
+            "value": {
+              "kind": "stringValueNode",
+              "string": "pq_epoch"
+            }
+          },
+          {
+            "kind": "constantPdaSeedNode",
+            "type": {
+              "kind": "stringTypeNode",
+              "encoding": "utf8"
+            },
+            "value": {
+              "kind": "stringValueNode",
+              "string": "current"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "pdaNode",
+        "name": "previousSnapshot",
+        "seeds": [
+          {
+            "kind": "constantPdaSeedNode",
+            "type": {
+              "kind": "stringTypeNode",
+              "encoding": "utf8"
+            },
+            "value": {
+              "kind": "stringValueNode",
+              "string": "pq_epoch"
+            }
+          },
+          {
+            "kind": "constantPdaSeedNode",
+            "type": {
+              "kind": "stringTypeNode",
+              "encoding": "utf8"
+            },
+            "value": {
+              "kind": "stringValueNode",
+              "string": "previous"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "pdaNode",
+        "name": "voteKeyRecord",
+        "seeds": [
+          {
+            "kind": "variablePdaSeedNode",
+            "name": "voteAccount",
+            "type": {
+              "kind": "publicKeyTypeNode"
+            }
+          },
+          {
+            "kind": "constantPdaSeedNode",
+            "type": {
+              "kind": "stringTypeNode",
+              "encoding": "utf8"
+            },
+            "value": {
+              "kind": "stringValueNode",
+              "string": "pq_finalization_vote_pubkey"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "pdaNode",
+        "name": "keyClaim",
+        "seeds": [
+          {
+            "kind": "constantPdaSeedNode",
+            "type": {
+              "kind": "stringTypeNode",
+              "encoding": "utf8"
+            },
+            "value": {
+              "kind": "stringValueNode",
+              "string": "pq_key_claim"
+            }
+          },
+          {
+            "kind": "variablePdaSeedNode",
+            "name": "pkSha256",
+            "type": {
+              "kind": "fixedSizeTypeNode",
+              "size": 32,
+              "type": {
+                "kind": "bytesTypeNode"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "kind": "pdaNode",
+        "name": "prepareScratch",
+        "seeds": [
+          {
+            "kind": "constantPdaSeedNode",
+            "type": {
+              "kind": "stringTypeNode",
+              "encoding": "utf8"
+            },
+            "value": {
+              "kind": "stringValueNode",
+              "string": "pq_prepare"
+            }
+          },
+          {
+            "kind": "variablePdaSeedNode",
+            "name": "payer",
+            "type": {
+              "kind": "publicKeyTypeNode"
+            }
+          },
+          {
+            "kind": "variablePdaSeedNode",
+            "name": "voteAccount",
+            "type": {
+              "kind": "publicKeyTypeNode"
+            }
+          }
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "kind": "errorNode",
+        "name": "invalidAccount",
+        "code": 0,
+        "message": "Account does not have the expected address, owner, size, or flags"
+      },
+      {
+        "kind": "errorNode",
+        "name": "invalidVoteAccount",
+        "code": 1,
+        "message": "Account is not a valid initialized Solana vote account"
+      },
+      {
+        "kind": "errorNode",
+        "name": "invalidWithdrawer",
+        "code": 2,
+        "message": "Authorized withdrawer did not sign or does not match the vote account"
+      },
+      {
+        "kind": "errorNode",
+        "name": "invalidScratch",
+        "code": 3,
+        "message": "PrepareScratch is missing, uninitialized, or does not match vote account/key"
+      },
+      {
+        "kind": "errorNode",
+        "name": "invalidSignature",
+        "code": 4,
+        "message": "ML-DSA-44 proof-of-possession signature verification failed"
+      },
+      {
+        "kind": "errorNode",
+        "name": "duplicateKey",
+        "code": 5,
+        "message": "ML-DSA-44 public key is already claimed by another vote account"
+      },
+      {
+        "kind": "errorNode",
+        "name": "recordNotClosable",
+        "code": 6,
+        "message": "VoteKeyRecord still has active, pending, or previous-epoch key state"
+      },
+      {
+        "kind": "errorNode",
+        "name": "keyStillInUse",
+        "code": 7,
+        "message": "KeyClaim is still referenced by active, previous, or pending state"
+      },
+      {
+        "kind": "errorNode",
+        "name": "accountTooSmall",
+        "code": 8,
+        "message": "State account is too small; call grow first"
+      },
+      {
+        "kind": "errorNode",
+        "name": "staleEpoch",
+        "code": 9,
+        "message": "EpochStakes epoch is behind the current snapshot"
+      },
+      {
+        "kind": "errorNode",
+        "name": "alreadySynced",
+        "code": 10,
+        "message": "Epoch snapshot is already complete for this epoch"
+      },
+      {
+        "kind": "errorNode",
+        "name": "invalidBatch",
+        "code": 11,
+        "message": "Sync batch is empty or exceeds the epoch validator count"
+      },
+      {
+        "kind": "errorNode",
+        "name": "aliasedAccount",
+        "code": 12,
+        "message": "Recipient or payer aliases an account being closed"
+      },
+      {
+        "kind": "errorNode",
+        "name": "invalidBuffer",
+        "code": 13,
+        "message": "Buffer slice is out of bounds for the expected payload"
+      },
+      {
+        "kind": "errorNode",
+        "name": "pendingTransitionLocked",
+        "code": 14,
+        "message": "Pending key transition activates next epoch and is locked"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+[package]
+name = "pq-vote-verifier-sdk"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "SIMD-0772 Two-Epoch Quantum Finality Verifier SDK, CLI, and mainnet-scale benchmark suite"
+
+[lib]
+name = "pq_vote_verifier_sdk"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pq-vote-cli"
+path = "src/bin/pq-vote-cli.rs"
+
+[dependencies]
+bs58 = "0.5"
+clap = { version = "4", features = ["derive"] }
+fips204 = "0.4"
+hex = "0.4"
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+solana-instruction = "4"
+solana-ml-dsa = { git = "https://github.com/blueshift-gg/solana-ml-dsa", rev = "ffbadd4c42d4f22def26374c0854a7f72a514dc1" }
+solana-pubkey = { version = "4", features = ["curve25519"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+overflow-checks = true

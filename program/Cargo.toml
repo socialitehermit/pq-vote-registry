@@ -1,0 +1,57 @@
+[workspace]
+resolver = "2"
+members = ["."]
+
+[package]
+name = "pq-vote-registry-program"
+# Spelled out rather than inherited: Codama's manifest loader (build.rs)
+# can't resolve `*.workspace = true`.
+version = "0.1.0"
+license = "MIT"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+# Build without the program entrypoint, for use as a library (e.g. an SDK).
+no-entrypoint = []
+
+[dependencies]
+pinocchio = { version = "0.12.0", default-features = false, features = ["cpi", "account-resize"] }
+pinocchio-system = "0.7.1"
+solana-address = { version = "2.10", features = ["decode", "sha2", "syscalls"] }
+solana-ml-dsa = { git = "https://github.com/blueshift-gg/solana-ml-dsa", rev = "ffbadd4c42d4f22def26374c0854a7f72a514dc1" }
+codama-macros = "1.0"
+
+[target.'cfg(not(target_os = "solana"))'.dependencies]
+solana-sha256-hasher = { version = "3.0", features = ["sha2"] }
+
+[build-dependencies]
+codama = "1.0"
+
+[dev-dependencies]
+mollusk-svm = "0.18.1"
+ml-dsa = "0.1.3"
+pq-vote-verifier-sdk = { path = "../verifier-sdk" }
+solana-account = "5"
+solana-instruction = "4"
+solana-program-error = "3"
+solana-pubkey = { version = "4", features = ["curve25519"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+overflow-checks = true
+
+[profile.release.package.solana-ml-dsa]
+overflow-checks = false
+
+[profile.release.package.solana-shake]
+overflow-checks = false
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("solana"))']
